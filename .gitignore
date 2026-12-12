@@ -1,0 +1,49 @@
+# ---- 构建产物（一律不进仓库）----
+.pio/
+.pioenvs/
+.piolibdeps/
+.pio/build/
+build_output/
+.work/
+dist/
+*.elf
+*.map
+*.bin
+*.bin.gz
+*.hex
+*.uf2
+
+# ---- 日志 ----
+*.log
+log/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.python-version
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地私有内容（绝不能提交）----
+.env
+.env.*
+!.env.example
+secrets.h
+*_local.ini
+platformio_override.local.ini
+**/wifi*.json
+*.pem
+*.key
+*.p12
+
+# ---- 实验数据（收码抓包、波形）----
+captures/
+*.ir
+*.pcap
+*.logicdata

@@ -1,0 +1,17 @@
+diff -ruN pristine/tasmota/tasmota_xdrv_driver/xdrv_01_9_webserver.ino modified/tasmota/tasmota_xdrv_driver/xdrv_01_9_webserver.ino
+--- a/tasmota/tasmota_xdrv_driver/xdrv_01_9_webserver.ino
++++ b/tasmota/tasmota_xdrv_driver/xdrv_01_9_webserver.ino
+@@ -438,7 +438,12 @@
+   "<br><div id='t' style='text-align:center;'></div>";
+ 
+ const char HTTP_END[] PROGMEM =
+-  "<p></p><div style='text-align:right;font-size:11px;'><hr><a href='https://github.com/arendst/Tasmota' target='_blank' style='color:#aaa;'>Tasmota %s %s " D_BY " Theo Arends</a></div>"
++  "<p></p><div style='text-align:right;font-size:11px;'><hr>"
++  "<div style='color:#c2410c;'><b>CT10W 社区固件 &middot; 非官方构建 (unofficial build)</b></div>"
++  "<a href='https://github.com/ZYTEric/ct10w-tasmota' target='_blank' style='color:#aaa;'>CT10W-IR-zh %s %s</a>"
++  " &middot; "
++  "<a href='https://github.com/arendst/Tasmota' target='_blank' style='color:#aaa;'>based on Tasmota by Theo Arends</a>"
++  "</div>"
+   "</div>"
+   "</body>"
+   "</html>";
