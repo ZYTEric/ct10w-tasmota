@@ -76,6 +76,9 @@ curl "http://<设备IP>/cm?cmnd=SetOption128%201"
 
 不开这一项，WebUI 子页面和 HTTP API 会全部返回 0 字节（Referer 防 CSRF 拦的）。
 
+> 日志时间不对？Tasmota 默认不是东八区，而且 `Timezone CST-8` 这种写法解析有坑，见 [docs/TIMEZONE.md](docs/TIMEZONE.md)。
+
+
 ## 设备模板
 
 WebUI → 配置 → 配置模板，粘贴：
@@ -100,7 +103,7 @@ WebUI → 配置 → 配置模板，粘贴：
 ├── patches/                       # 相对 Tasmota v15.1.0 的全部改动
 │   └── 0001-webui-footer-branding.patch
 ├── template/ct10w-template.json   # 设备模板
-├── docs/                          # 硬件 / 刷机 / 红外 / MQTT 说明
+├── docs/                          # 硬件 / 刷机 / 红外 / MQTT / 时区 说明
 └── .github/workflows/build.yml    # CI：push 即编译，产出 artifact
 ```
 
