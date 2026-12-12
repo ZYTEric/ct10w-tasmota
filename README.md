@@ -1,5 +1,7 @@
 # CT10W 社区固件（Tasmota 简体中文 · 全红外协议）
 
+[![CI](https://github.com/ZYTEric/ct10w-tasmota/actions/workflows/build.yml/badge.svg)](https://github.com/ZYTEric/ct10w-tasmota/actions/workflows/build.yml) ![license](https://img.shields.io/badge/license-GPL--3.0-blue.svg) ![tasmota](https://img.shields.io/badge/tasmota-v15.1.0-informational.svg) ![platform](https://img.shields.io/badge/platform-ESP8266-lightgrey.svg) ![ui](https://img.shields.io/badge/UI-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg) ![build](https://img.shields.io/badge/build-unofficial-orange.svg)
+
 给 **ORVIBO 欧瑞博「小方」CT10W 智能遥控器** 用的开源固件构建工程。
 
 > **这不是官方固件。** 它与 ORVIBO、Tasmota 项目均无隶属关系，只是基于
