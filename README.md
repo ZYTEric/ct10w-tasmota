@@ -4,10 +4,6 @@
 
 给 **ORVIBO 欧瑞博「小方」CT10W 智能遥控器** 用的开源固件构建工程。
 
-> **这不是官方固件。** 它与 ORVIBO、Tasmota 项目均无隶属关系，只是基于
-> [Tasmota](https://github.com/arendst/Tasmota) `v15.1.0` 的一份**社区构建配置**。
-> 刷机后 WebUI 底部会明确显示「CT10W 社区固件 · 非官方构建」，不会让人误以为是原厂或 Tasmota 官方版本。
-
 ---
 
 ## 它解决什么问题
@@ -35,7 +31,7 @@ CT10W 原厂固件锁定在厂商云（智家365，已停服），可玩性为�
 - 设备模板一行导入，GPIO 不用手点
 - WebUI 页脚明确标注非官方构建 + 仓库地址
 
-## 三分钟上手
+## 快速上手
 
 ```bash
 git clone https://github.com/ZYTEric/ct10w-tasmota.git
@@ -51,13 +47,13 @@ pip install "platformio==6.1.18" "scons==4.5.2"
 `build.sh` 会自动下载 Tasmota `v15.1.0` 源码、打补丁、编译、算校验和。
 也可以用 GitHub Actions 的构建产物（本仓库 push 后自动编译，见 Actions 页的 artifact）。
 
-> **为什么锁定 PlatformIO 6.1.18？**
+> **锁定 PlatformIO 6.1.18？**
 > PlatformIO 6.2 起会报 `No module named 'SCons.Tool.FortranCommon'`，Tasmota 老代码编不过。
-> 可用组合只有 `platformio==6.1.18` + `scons==4.5.2`。这是踩过的坑，不是随便写的版本号。
+> 可用组合只有 `platformio==6.1.18` + `scons==4.5.2`。
 
 ## 刷机
 
-串口刷写（1 MB Flash 装不下双镜像，**OTA 升级不可用**，必须插线）：
+串口刷写（1 MB Flash 装不下双镜像，OTA 升级不可用，必须插线）：
 
 ```bash
 python -m esptool --port COM18 -b 460800 \
@@ -108,8 +104,7 @@ WebUI → 配置 → 配置模板，粘贴：
 ```
 
 **为什么不是完整 fork？** 本项目的实质改动只有一个文件（WebUI 页脚）加一份构建配置，
-把 167 MB 的 Tasmota 源码整包搬进仓库既臃肿又难跟上游。所以这里用
-「补丁 + 构建脚本」的方式：源码永远来自上游的固定 tag，改动一目了然，升级只需改 `TASMOTA_TAG`。
+这里用「补丁 + 构建脚本」的方式：源码永远来自上游的固定 tag，改动一目了然，升级只需改 `TASMOTA_TAG`。
 需要改固件行为时，在 `.work/` 里改代码 → `git diff` 出补丁 → 放进 `patches/`。
 
 ## 已知限制
@@ -125,7 +120,6 @@ WebUI → 配置 → 配置模板，粘贴：
 - 设备模板与硬件资料来自对 ORVIBO CT10W 的实测
 
 **免责**：刷机有风险，变砖需自救（备份原厂固件并保留串口接线）。本项目不对任何设备损坏负责。
-原厂固件属 ORVIBO 财产，本仓库不包含、也不再分发。
 
 ---
 
