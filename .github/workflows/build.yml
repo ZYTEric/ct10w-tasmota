@@ -1,0 +1,32 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PlatformIO (pinned)
+        run: pip install "platformio==6.1.18" "scons==4.5.2"
+
+      - name: Build
+        run: bash build.sh
+
+      - name: Show checksum
+        run: sha256sum dist/*.bin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct10w-tasmota-ir-zh
+          path: dist/*.bin
+          if-no-files-found: error
